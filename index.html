@@ -34,7 +34,7 @@ input:focus,textarea:focus{outline:2px solid #d8bc7b}.banner{margin:20px 0;paddi
 </main>
 <script>
 (()=>{
-const defaults={5:['旅行者的星辰','星海守望者','元素研究者'],4:['炼金术士','元素学徒','实验助手','晶体收藏家'],3:['普通试剂','基础元素牌','能量晶石','实验记录册','初级仪器']};
+const defaults={5:['三相化学纪念本'],4:['三相化学徽章','三相化学钥匙扣'],3:['薯片包','糖果包','便利贴','签字笔']};
 const $=id=>document.getElementById(id);let tab='5',pools=JSON.parse(JSON.stringify(defaults)),p5=0,p4=0,total=0,history=[];
 try{const s=JSON.parse(localStorage.getItem('jouleWishSave')||'null');if(s){pools=s.pools||pools;p5=s.p5||0;p4=s.p4||0;total=s.total||0;history=s.history||[];$('balance').value=s.balance??16000;}}catch(e){}
 function persist(){try{localStorage.setItem('jouleWishSave',JSON.stringify({pools,p5,p4,total,history,balance:balance()}));}catch(e){}}
