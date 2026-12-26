@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>焦耳祈愿 · 三相化学</title>
+<style>
+:root{color-scheme:dark;--gold:#efd49a;--line:#887957}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px;background:#0c1527;color:#f4e9d2;font-family:Georgia,"Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:auto}.scene,.panel{border:1px solid var(--line);border-radius:13px;background:#14233b}
+.scene{padding:25px 20px;background:radial-gradient(ellipse at 50% 0%,#3b5277,#1a2c49 52%,#101a30);text-align:center}
+.gold{color:var(--gold)}.eyebrow{font-size:11px;letter-spacing:4px;color:#d6c59f}.heading{font-size:32px;letter-spacing:8px;margin:9px}.sub{font-size:12px;color:#c5cbd6}
+.balancebox{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border-top:1px solid #ffffff30;margin-top:20px;padding-top:16px}.balancebox input{max-width:180px;font-size:21px;font-weight:bold;color:var(--gold)}
+input,textarea{background:#0d192b;color:#f4e9d2;border:1px solid #75839a;border-radius:6px;padding:9px;font:inherit}
+input:focus,textarea:focus{outline:2px solid #d8bc7b}.banner{margin:20px 0;padding:18px;border:1px solid #c4a66d66;border-radius:9px;background:#09132355}.banner .wishname{font-size:26px;color:var(--gold);padding:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{padding:14px;margin-top:14px;background:#111e32}.stat{text-align:center}.bar{height:6px;background:#34435b;border-radius:8px;margin-top:9px;overflow:hidden}.bar span{display:block;height:100%;background:#e9c978}
+.buttons{display:flex;justify-content:center;gap:12px;margin:18px 0 8px;flex-wrap:wrap}button{cursor:pointer;border-radius:6px;padding:10px 16px;color:inherit;background:#263b5b;border:1px solid #8290a5}button:hover{filter:brightness(1.15)}button:active{transform:scale(.98)}
+.wishbtn{background:linear-gradient(110deg,#f0dfb7,#b08a4d);color:#1b2940;border:1px solid #ffe9b6;font-weight:bold;min-width:135px}.small{font-size:11px;color:#b7c1d0}.result-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}.result{border:1px solid #63748b;border-radius:7px;background:linear-gradient(145deg,#1b3150,#101a2d);min-height:95px;padding:9px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-wrap:anywhere;font-size:13px}.r5{background:linear-gradient(145deg,#80572a,#3e2a27);border-color:#f7d47e}.r4{background:linear-gradient(145deg,#573e80,#241e43);border-color:#c19aff}.stars{font-size:12px;letter-spacing:2px}.tabs{display:flex;gap:8px;margin:12px 0}.tab.active{color:var(--gold);border-color:var(--gold)}textarea{width:100%;resize:vertical;line-height:1.6}.row{display:flex;gap:8px}.row>*{flex:1}.history{max-height:200px;overflow:auto;font-size:12px;color:#cbd2df}.history div{padding:7px 0;border-bottom:1px solid #ffffff20}.muted{color:#aeb9c9;font-size:12px;line-height:1.7}.notice{font-size:12px;color:#b9c3d1;line-height:1.7;margin:15px 2px}
+@media(max-width:480px){body{padding:10px 8px}.scene{padding:20px 12px}.heading{font-size:26px}.result-grid{gap:4px}.result{font-size:11px;min-height:82px;padding:5px 2px}.wishname{font-size:22px!important}.balancebox input{max-width:135px}}
+</style></head>
+<body><main>
+<section class="scene">
+<div class="eyebrow">THREE-PHASE CHEMISTRY</div><div class="heading gold">焦耳祈愿</div><div class="sub">愿星辰指引你的发现</div>
+<div class="balancebox"><div><div class="small">当前能量 · CURRENT ENERGY</div><div class="gold" style="font-size:12px;margin-top:5px">直接修改右侧数字即可</div></div><input id="balance" type="number" min="0" step="1" value="16000" aria-label="焦耳余额"></div>
+<div class="banner"><div class="small">新手推荐祈愿 · BEGINNER'S WISH</div><div class="wishname">✧ 星海的初次相遇 ✧</div><div class="sub">五星物品 · 20次祈愿内必定获取</div><div style="margin-top:12px;font-size:13px">★ <b class="gold">0.6%</b>　★ <b style="color:#c9a7f2">5.1%</b>　★ <b style="color:#9bd5f0">94.3%</b></div></div>
+<div class="stats"><div class="panel stat"><div class="small">五星保底进度</div><div class="gold" id="pity5">0 / 20</div><div class="bar"><span id="bar5" style="width:0%"></span></div></div><div class="panel stat"><div class="small">四星保底进度</div><div id="pity4" style="color:#c9a7f2">0 / 10</div><div class="bar"><span id="bar4" style="width:0%;background:#b69be9"></span></div></div></div>
+<div class="small" id="status" style="margin-top:12px">距离下一次五星保底还有20抽</div>
+<div class="buttons"><button class="wishbtn" id="single">祈愿一次<br><small>160 焦耳</small></button><button class="wishbtn" id="ten">祈愿十次<br><small>1280 焦耳</small></button></div>
+<button id="reset">重置抽卡进度</button>
+</section>
+<section class="panel"><b class="gold">✦ 祈愿结果</b><span class="small" id="total" style="float:right">累计抽取：0 次</span><div class="result-grid" id="results"><div class="muted" style="grid-column:1/-1;text-align:center;padding:25px">等待命运的第一次回应……</div></div><div class="small" id="last" style="margin-top:10px">尚未进行祈愿</div></section>
+<section class="panel"><b class="gold">祈愿记录</b><button id="clearHistory" style="float:right;padding:5px 9px;font-size:11px">清空记录</button><div class="history" id="history" style="margin-top:12px">暂无记录</div></section>
+<section class="panel"><b class="gold">奖池管理</b><div class="muted" style="margin-top:5px">每行填写一个奖品，保存后立即生效。</div><div class="tabs"><button class="tab active" data-tab="5">五星奖池</button><button class="tab" data-tab="4">四星奖池</button><button class="tab" data-tab="3">三星奖池</button></div><textarea id="poolEditor" rows="5"></textarea><div class="row" style="margin-top:9px"><button id="savePool">保存奖池</button><button id="restorePool">恢复默认</button></div><div class="small" id="poolCount" style="margin-top:8px"></div></section>
+<p class="notice">规则说明：五星基础概率0.6%，四星基础概率5.1%，三星基础概率94.3%。第20抽必出五星，第10抽必出四星或以上；五星优先于四星保底。获得五星或四星后，相应保底计数重置。本模拟器采用自定义20抽五星硬保底，不采用原神官方软保底曲线。十连抽1280焦耳，享受八折优惠。<br>提示：余额、奖池和抽卡记录保存在当前设备的浏览器中；不同设备之间不会自动同步。</p>
+</main>
+<script>
+(()=>{
+const defaults={5:['旅行者的星辰','星海守望者','元素研究者'],4:['炼金术士','元素学徒','实验助手','晶体收藏家'],3:['普通试剂','基础元素牌','能量晶石','实验记录册','初级仪器']};
+const $=id=>document.getElementById(id);let tab='5',pools=JSON.parse(JSON.stringify(defaults)),p5=0,p4=0,total=0,history=[];
+try{const s=JSON.parse(localStorage.getItem('jouleWishSave')||'null');if(s){pools=s.pools||pools;p5=s.p5||0;p4=s.p4||0;total=s.total||0;history=s.history||[];$('balance').value=s.balance??16000;}}catch(e){}
+function persist(){try{localStorage.setItem('jouleWishSave',JSON.stringify({pools,p5,p4,total,history,balance:balance()}));}catch(e){}}
+function balance(){return Math.max(0,Math.floor(Number($('balance').value)||0))}
+$('balance').addEventListener('input',persist);
+function update(){ $('pity5').textContent=p5+' / 20';$('pity4').textContent=p4+' / 10';$('bar5').style.width=p5/20*100+'%';$('bar4').style.width=p4/10*100+'%';$('status').textContent=`距离下一次五星保底还有${20-p5}抽 · 四星保底还有${10-p4}抽`;$('total').textContent='累计抽取：'+total+' 次';persist();}
+function draw(){let r;if(p5>=19)r=5;else if(p4>=9)r=4;else{let n=Math.random();r=n<.006?5:n<.057?4:3;}let a=pools[r];let item=a[Math.floor(Math.random()*a.length)];p5++;p4++;if(r===5)p5=0;if(r>=4)p4=0;total++;return {r,item};}
+function show(list){$('results').innerHTML=list.map(x=>`<div class="result ${x.r===5?'r5':x.r===4?'r4':''}"><div class="stars" style="color:${x.r===5?'#ffe29a':x.r===4?'#d1b0ff':'#9bdcff'}">${'★'.repeat(x.r)}</div><div>${safe(x.item)}</div><div class="small">${x.r}星</div></div>`).join('');let f=list.filter(x=>x.r===5).length,q=list.filter(x=>x.r===4).length;$('last').textContent=`本次获得：五星 ${f} · 四星 ${q} · 三星 ${list.length-f-q}`;}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function wish(n,cost){let b=balance();if(b<cost){$('last').textContent='焦耳不足！请在上方修改余额。';return;}$('balance').value=b-cost;let list=Array.from({length:n},draw);show(list);history.unshift({start:total-n+1,end:total,items:list.map(x=>x.r+'★ '+x.item)});renderHistory();update();}
+function renderHistory(){$('history').innerHTML=history.length?history.slice(0,50).map(h=>`<div><b class="gold">第 ${h.start}–${h.end} 抽</b><br>${h.items.map(safe).join('　/ ')}</div>`).join(''):'暂无记录';}
+$('single').onclick=()=>wish(1,160);$('ten').onclick=()=>wish(10,1280);
+$('reset').onclick=()=>{if(confirm('重置抽卡次数、保底进度和记录？余额及奖池保留。')){p5=0;p4=0;total=0;history=[];renderHistory();$('results').innerHTML='<div class="muted" style="grid-column:1/-1;text-align:center;padding:25px">等待命运的第一次回应……</div>';$('last').textContent='尚未进行祈愿';update();}};
+$('clearHistory').onclick=()=>{history=[];renderHistory();persist();};
+function edit(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('poolEditor').value=pools[tab].join('\n');$('poolCount').textContent='当前奖池：'+pools[tab].length+' 项';}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;edit();});
+$('savePool').onclick=()=>{let a=$('poolEditor').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!a.length){alert('奖池至少需要一个奖品');return;}pools[tab]=a;edit();persist();alert('奖池保存成功！');};
+$('restorePool').onclick=()=>{if(confirm('恢复当前星级的默认奖池？')){pools[tab]=[...defaults[tab]];edit();persist();}};
+renderHistory();edit();update();
+})();
+</script></body></html>
